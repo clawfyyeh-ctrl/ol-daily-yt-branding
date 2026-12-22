@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OL Daily Briefing — 葉初晴的股市氣象台 自動上傳工具</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --fg: #e6edf3;
+            --muted: #8b949e;
+            --card: #161b22;
+            --border: #30363d;
+            --accent: #2f81f7;
+        }
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; }
+        h2 { font-size: 20px; margin-top: 32px; color: var(--fg); }
+        .subtitle { color: var(--muted); font-size: 16px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .nav { margin-top: 40px; display: flex; gap: 20px; font-size: 14px; }
+        .footer { margin-top: 60px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OL Daily Briefing</h1>
+        <div class="subtitle">葉初晴的股市氣象台 — 私人 YouTube 自動上傳工具</div>
+    </header>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">工具說明</h2>
+        <p>本工具為<strong>個人自用的非商業自動化程式</strong>，專門將操作者（本人）每日製作之晨報影片，上傳至操作者本人所屬之 YouTube 頻道：<a href="https://www.youtube.com/channel/UCAt_9DV4Vykpl4CzdRnr6yg" target="_blank">葉初晴的股市氣象台</a>（頻道 ID: <code>UCAt_9DV4Vykpl4CzdRnr6yg</code>）。</p>
+        <p>它使用 YouTube Data API v3 設定影片之後設資料（標題、說明欄、標籤、分類、AI 生成宣告），並執行上傳。本服務不對外開放，無其他使用者。</p>
+        <p><strong>主要 API 權限（Scopes）：</strong></p>
+        <ul>
+            <li><code>youtube.upload</code> — 上傳影片</li>
+            <li><code>youtube.readonly</code> — 唯讀頻道與影片狀態（回讀驗證）</li>
+            <li><code>youtube.force-ssl</code> — 播放清單管理（選配）</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">資料處理</h2>
+        <p>本工具僅在操作者的本機或私有環境中執行。OAuth 權杖（Token）僅儲存於操作者的本機目錄（權限 600），<strong>絕不儲存於任何公有資料庫、不上傳、不與第三方分享</strong>。詳細的資料流向與隱私聲明請參閱我們的 <a href="privacy.html">隱私權政策</a>。</p>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html">首頁 (Homepage)</a>
+        <a href="privacy.html">隱私權政策 (Privacy Policy)</a>
+        <a href="terms.html">服務條款 (Terms of Service)</a>
+    </nav>
+
+    <footer class="footer">
+        <p>© 2026 OL Daily Briefing. 個人自用自動化工具。</p>
+    </footer>
+</body>
+</html>

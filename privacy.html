@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隱私權政策 — OL Daily Briefing 自動上傳工具</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --fg: #e6edf3;
+            --muted: #8b949e;
+            --card: #161b22;
+            --border: #30363d;
+            --accent: #2f81f7;
+        }
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; }
+        h2 { font-size: 20px; margin-top: 32px; color: var(--fg); }
+        .subtitle { color: var(--muted); font-size: 16px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .nav { margin-top: 40px; display: flex; gap: 20px; font-size: 14px; }
+        .footer { margin-top: 60px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 20px; }
+        code { background: rgba(110,118,129,0.4); padding: 2px 6px; border-radius: 4px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>隱私權政策</h1>
+        <div class="subtitle">OL Daily Briefing — 葉初晴的股市氣象台 自動上傳工具</div>
+        <div class="subtitle" style="font-size: 14px; margin-top: 4px;">最後更新：2026 年 12 月 22 日</div>
+    </header>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">1. 工具概述</h2>
+        <p><strong>OL Daily Briefing 自動上傳工具</strong>（下稱「本工具」）為操作者（即頻道擁有者）個人自用的私人自動化程式。本工具運行於操作者之本機/私有伺服器，目的僅為將操作者每日製作之晨報影片上傳至操作者本人所屬之 YouTube 頻道：<a href="https://www.youtube.com/channel/UCAt_9DV4Vykpl4CzdRnr6yg" target="_blank">葉初晴的股市氣象台</a>。本服務<strong>不對外開放，無任何註冊或第三方使用者</strong>。</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">2. 存取的 Google 使用者資料</h2>
+        <p>當操作者透過 Google OAuth 授權時，本工具會請求以下 YouTube Data API v3 權限（Scopes）：</p>
+        <ul>
+            <li><code>https://www.googleapis.com/auth/youtube.upload</code>：上傳影片。</li>
+            <li><code>https://www.googleapis.com/auth/youtube.readonly</code>：唯讀頻道基本資訊與上傳後之影片狀態，用於回讀驗證（Readback）。</li>
+            <li><code>https://www.googleapis.com/auth/youtube.force-ssl</code>：播放清單管理（選配功能）。</li>
+        </ul>
+        <p>本工具<strong>不會</strong>存取、收集或儲存以下資料：</p>
+        <ul>
+            <li>其他 Google 使用者的資料。</li>
+            <li>頻道的私訊、留言、訂閱者清單等明細（僅查詢基本 ID 與公開統計數據作驗證）。</li>
+            <li>非操作者本人製作之影片。</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">3. 資料的使用與儲存</h2>
+        <p><strong>在地端儲存：</strong>OAuth 權杖（Refresh Token / Access Token）僅以檔案形式儲存於操作者之本機端（例如 <code>~/.config/daily-ol/token.json</code> 或 <code>C:\OL-Daily\...</code>），檔案權限設為 <code>600</code>。<strong>權杖絕不上傳、不發布、不與任何第三方分享，亦不存於公有資料庫。</strong></p>
+        <p><strong>資料處理：</strong>影片之上傳歷史與狀態僅用來執行上傳與產生本地操作日誌（Receipt/Journal），確保防重與冪等性。無任何 Analytics 追蹤、無廣告、無資料探勘。</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">4. 撤銷權限</h2>
+        <p>操作者可隨時於 <a href="https://myaccount.google.com/permissions" target="_blank">Google 帳戶權限頁面</a> 撤銷本工具之存取權限；撤銷後，本地端之 Token 檔亦可直接刪除。</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">5. 政策遵循</h2>
+        <p>本工具對来自 Google APIs 之資訊的使用，遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>（包含其 Limited Use 要求）。</p>
+        <p>使用本工具即表示同意受 <a href="https://www.youtube.com/t/terms" target="_blank">YouTube 服務條款</a> 與 <a href="https://policies.google.com/privacy" target="_blank">Google 隱私權政策</a> 之約束。</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">6. 聯絡方式</h2>
+        <p>如有任何疑問，請透過程式碼倉庫之 Issues 頁面與操作者聯絡。</p>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html">← 返回首頁</a>
+        <a href="terms.html">服務條款</a>
+    </nav>
+
+    <footer class="footer">
+        <p>© 2026 OL Daily Briefing. 個人自用自動化工具。</p>
+    </footer>
+</body>
+</html>
